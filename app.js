@@ -62,7 +62,7 @@ const depois={valores:calcV,retorno:calcR,respostas:listaR,quiz:()=>window.QUIZ?
 function rota(){const h=location.hash.slice(1)||'inicio',[a,...r]=h.split('-');const k=Object.hasOwn(V,a)?a:'inicio';return [k,r.join('-')]}
 function pinta(foco){const [k,x]=rota(),mem=NAV.some(n=>n[0]==k)||k=='categoria';app.innerHTML=V[k](x);$('#lay').classList.toggle('s',!mem);$('#nav').hidden=!mem;
  $('#nav').innerHTML=mem?NAV.map(([i,t])=>`<a href="#${i}" ${i==k||(k=='categoria'&&i=='categorias')?'aria-current="page"':''}>${t}</a>`).join(''):'';
- $('#mn').innerHTML=MENU.map(([i,t])=>`<a href="#${i}" ${i==k||(mem&&i=='membros')?'aria-current="page"':''}>${t}</a>`).join('');depois[k]?.();
+ $('#mn').innerHTML=MENU.map(([i,t])=>`<a href="#${i}" ${i==k||(mem&&i=='membros')||(i=='assinatura'&&/^(marca|imagens)$/.test(k))?'aria-current="page"':''}>${t}</a>`).join('');depois[k]?.();
  if(foco){app.focus({preventScroll:true});scrollTo(0,0);for(const n of['#nav','#mn'])$(n+' [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})}}
 addEventListener('hashchange',()=>{if($('#casa').hidden)return;$('#busca').value='';pinta(true)});
 function buscar(q){const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),w=n(q).split(/\s+/).filter(x=>x.length>1);if(!w.length)return pinta();const ok=s=>{const t=n(s);return w.every(x=>t.includes(x))},R=[];
